@@ -39,6 +39,11 @@ resource "aws_iam_role_policy_attachment" "github_actions_lambda_apigw_ddb_sqs_t
   policy_arn = aws_iam_policy.tf_backend.arn
 }
 
+resource "aws_iam_role_policy_attachment" "github_actions_lambda_apigw_ddb_sqs_eventbridge" {
+  role       = aws_iam_role.github_actions_lambda_apigw_ddb_sqs.name
+  policy_arn = aws_iam_policy.eventbridge_full_access.arn
+}
+
 resource "github_actions_organization_secret" "aws_role_arn_lambda_apigw_ddb_sqs" {
   secret_name     = "AWS_ROLE_ARN_LAMBDA_APIGW_DDB_SQS"
   visibility      = var.github_secret_visibility
