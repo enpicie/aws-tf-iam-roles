@@ -44,6 +44,16 @@ resource "aws_iam_role_policy_attachment" "github_actions_lambda_apigw_ddb_sqs_e
   policy_arn = aws_iam_policy.eventbridge_full_access.arn
 }
 
+resource "aws_iam_role_policy_attachment" "github_actions_lambda_apigw_ddb_sqs_s3" {
+  role       = aws_iam_role.github_actions_lambda_apigw_ddb_sqs.name
+  policy_arn = aws_iam_policy.s3_full_access.arn
+}
+
+resource "aws_iam_role_policy_attachment" "github_actions_lambda_apigw_ddb_sqs_cloudfront" {
+  role       = aws_iam_role.github_actions_lambda_apigw_ddb_sqs.name
+  policy_arn = aws_iam_policy.cloudfront_full_access.arn
+}
+
 resource "github_actions_organization_secret" "aws_role_arn_lambda_apigw_ddb_sqs" {
   secret_name     = "AWS_ROLE_ARN_LAMBDA_APIGW_DDB_SQS"
   visibility      = var.github_secret_visibility
